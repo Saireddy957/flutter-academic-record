@@ -1,447 +1,1053 @@
 /* =====================================
-   GLOBAL RESET & BASE STYLES
-===================================== */
+   CLEAN LIGHT THEME FOR CONTENT FOCUS
+   ===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap');
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #f2f6fc;
-    color: #333;
-}
-
-#taskContent {
-    white-space: pre-wrap;
-    line-height: 1.6;
-    font-family: 'Times New Roman', Times, serif;
+:root {
+  --bg-gradient: linear-gradient(135deg, #fafbfc, #f8f9fa, #ffffff);
+  --glass-bg: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(230, 236, 241, 0.8);
+  --accent: #2563eb;      /* clean blue */
+  --accent2: #7c3aed;     /* purple accent */
+  --accent3: #059669;     /* green accent */
+  --text-color: #1f2937;
+  --text-secondary: #6b7280;
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
 
 /* =====================================
-   HEADER SECTION
+   BASE STYLING
+===================================== */
+body {
+  background: var(--bg-gradient);
+  color: var(--text-color);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* =====================================
+   HEADER + BANNER
 ===================================== */
 header {
-    background: #0066cc;
-    color: white;
-    text-align: center;
-    padding: 10px 5px;
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--card-shadow);
+  padding: 32px 20px 24px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  backdrop-filter: blur(10px);
 }
 
-header .logo img {
-    width: 20px;
-    height:auto;
-    margin-bottom: 10px;
+
+
+
+
+.header-text h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+.header-text p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-top: 8px;
 }
 
 /* =====================================
-   STUDENT INFO CARD
+   ACADEMIC RECORD LAYOUT
 ===================================== */
-.student-info {
-    background: white;
-    max-width: 600px;
-    margin: 30px auto;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+.academic-record {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 0 20px;
 }
 
-.student-info h2 {
-    color: #0066cc;
-    margin-bottom: 10px;
+.student-info-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  position: relative;
+  transition: all 0.3s ease;
 }
 
-.student-info p {
-    margin-bottom: 5px;
-    line-height: 1.5;
+.student-info-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 25px -5px rgba(37, 99, 235, 0.15);
 }
 
-.student-header {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+.info-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-field {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.info-field .label {
+  color: var(--text-secondary);
+  font-weight: 500;
+  min-width: 120px;
+  font-size: 1rem;
+}
+
+.info-field .value {
+  color: var(--text-color);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.student-photo {
+  flex-shrink: 0;
 }
 
 .student-photo img {
-    width: 120px;
-    height: 120px;
-    border-radius: 100%;
-    object-fit: cover;
-    border: 4px solid #0066cc;
+  width: 200px;
+  height: 200px;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s ease;
 }
 
-.student-text {
-    flex: 1;
+.student-photo img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.3);
 }
 
-/* =====================================
-   LAB TASK TABLE
-===================================== */
-.lab-tasks {
-    max-width: 800px;
-    margin: 20px auto;
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-    overflow-x: auto;
+.view-record-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #ffffff;
+  border: none;
+  border-radius: 16px;
+  padding: 16px 32px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1.1rem;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s ease;
+  margin-top: 20px;
+  align-self: flex-start;
 }
 
-.lab-tasks h2 {
-    color: #0066cc;
-    margin-bottom: 15px;
+.view-record-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4);
+  background: linear-gradient(135deg, #1d4ed8, #6d28d9);
 }
 
-.lab-tasks table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.lab-tasks th,
-.lab-tasks td {
-    padding: 12px;
-    border: 1px solid #ddd;
+/* Responsive design */
+@media (max-width: 768px) {
+  .student-info-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+    padding: 30px 20px;
+  }
+  
+  .info-field {
+    flex-direction: column;
+    gap: 8px;
     text-align: left;
+  }
+  
+  .info-field .label {
+    min-width: auto;
+    font-size: 0.95rem;
+  }
+  
+  .student-photo img {
+    width: 160px;
+    height: 160px;
+  }
+  
+  .view-record-btn {
+    align-self: center;
+  }
 }
 
-.lab-tasks tr:hover {
-    background: #eaf2fc;
-    cursor: pointer;
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(10px);
+  padding: 32px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border-color: var(--accent);
+}
+  bottom: -2px;
+  border-radius: 22px;
+  background: linear-gradient(120deg, var(--accent), var(--accent2), #8fd3f4, #84fab0);
+  background-size: 300% 300%;
+  z-index: 0;
+  animation: borderGlow 6s linear infinite;
+  opacity: 0.2;
+}
+
+.glass-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes borderGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 /* =====================================
-   TASK PAGE
+   STUDENT CARD
 ===================================== */
-#taskPage {
-    max-width: 800px;
-    margin: 20px auto;
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+/* Note: Academic record styles already added above */
+
+/* =====================================
+   TASKS CARD
+===================================== */
+.tasks-card h2 {
+  text-align: center;
+  color: var(--accent);
+  text-shadow: var(--heading-glow);
+  margin-bottom: 20px;
 }
 
-#taskTitle {
-    color: #0066cc;
-    margin-bottom: 15px;
+.tasks-card {
+  overflow-y: auto;
+  max-height: 600px;
 }
 
-.back-btn {
-    background: #0066cc;
-    color: white;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    margin-bottom: 15px;
-    transition: 0.3s;
+.tasks-card table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--glass-border);
 }
 
-.back-btn:hover {
-    background: #0052a3;
+.tasks-card th,
+.tasks-card td {
+  padding: 16px 20px;
+  border-bottom: 1px solid #f3f4f6;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.tasks-card thead {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.tasks-card tr:hover {
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.tasks-card tbody tr:hover td {
+  border-left: 3px solid var(--accent);
+  padding-left: 17px;
+}
+
+.complete-record-container {
+  text-align: center;
+  margin-top: 25px;
 }
 
 /* =====================================
-   PROGRAM BUTTONS & OUTPUT
+   THEORY CONTENT (Questions Section)
 ===================================== */
-.program-btn {
-    background: #00a86b;
-    color: white;
-    padding: 10px;
-    margin: 5px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: 0.3s;
+.theory-content {
+  background: #ffffff;
+  color: var(--text-color);
+  font-family: 'Source Code Pro', 'SF Mono', Consolas, monospace;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  text-align: left;
+  margin: 24px auto;
+  max-width: 900px;
+  border: 1px solid var(--glass-border);
 }
 
-.program-btn:hover {
-    background: #008f5b;
+/* Headings and highlights inside theory */
+.theory-content h2,
+.theory-content h3 {
+  color: var(--accent);
+  margin-bottom: 16px;
+  font-weight: 600;
 }
 
+.theory-content strong {
+  color: var(--accent2);
+  font-weight: 600;
+}
+
+/* Bullets */
+.theory-content li::before {
+  content: "• ";
+  color: var(--accent2);
+}
+
+/* Table-like text alignment inside Q&A (Flutter vs React Native) */
+.theory-content pre,
+.theory-content code {
+  background: rgba(255, 255, 255, 0.3);
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: #222;
+  font-weight: 500;
+}
+
+/* Links or emphasis */
+.theory-content a {
+  color: var(--accent2);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* =====================================
+   RUN BUTTON
+===================================== */
+.run-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  box-shadow: var(--card-shadow);
+  transition: all 0.2s ease;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.run-btn::before {
+  content: "▶";
+  font-size: 0.9rem;
+}
+.run-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+  background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+}
+.run-btn:active {
+  transform: translateY(0);
+}
+
+/* =====================================
+   PROGRAM BLOCK
+===================================== */
 .program-block {
-    margin-bottom: 25px;
-    padding: 15px;
-    background: #f8faff;
-    border-radius: 10px;
-    border: 1px solid #ddd;
+  text-align: center;
+  margin: 24px auto;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  max-width: 900px;
+  transition: all 0.2s ease;
+}
+
+.program-block:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
 
 .program-block h3 {
-    color: #0066cc;
-    margin-bottom: 10px;
+  color: var(--text-color);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 16px;
 }
 
-.run-btn {
-    background: #00a86b;
-    color: white;
-    padding: 8px 14px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-top: 10px;
-    transition: 0.3s;
+/* =====================================
+   CODE BOX (Flutter Code)
+===================================== */
+/* =====================================
+   CODE BOX (THEMED TO MATCH YOUR PORTFOLIO)
+===================================== */
+.code-box {
+  background: #f8fafc;
+  color: var(--text-color);
+  text-align: left;
+  padding: 24px;
+  border-radius: 12px;
+  font-family: 'Source Code Pro', 'SF Mono', Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  border: 1px solid #e5e7eb;
+  box-shadow: inset 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
 }
 
-.run-btn:hover {
-    background: #008f5b;
+/* Clean hover effect */
+.code-box:hover {
+  border-color: var(--accent);
+  box-shadow: inset 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(37, 99, 235, 0.2);
 }
 
+/* Scrollbar styling */
+.code-box::-webkit-scrollbar {
+  height: 8px;
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.code-box::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent), var(--accent2));
+  border-radius: 4px;
+}
+
+.code-box::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #1d4ed8, #6d28d9);
+}
+
+/* Clean syntax highlight colors */
+.code-box span.keyword { color: #7c3aed; font-weight: 600; }
+.code-box span.string { color: #059669; }
+.code-box span.comment { color: #6b7280; font-style: italic; }
+.code-box span.class { color: #2563eb; font-weight: 600; }
+.code-box span.function { color: #dc2626; }
+.code-box span.number { color: #ea580c; }
+
+/* =====================================
+   COMPLETE RECORD BUTTON (Styled)
+===================================== */
+.complete-record-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(145deg, #4a90e2, #a67efc);
+  color: #ffffff;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 30px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1rem;
+  box-shadow: 0 6px 20px rgba(74, 144, 226, 0.25);
+  transition: all 0.3s ease;
+}
+.complete-record-btn::before {
+  content: "📘";
+  font-size: 1rem;
+  transition: transform 0.3s ease;
+}
+.complete-record-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 10px 30px rgba(166, 126, 252, 0.35);
+}
+.complete-record-btn:hover::before {
+  transform: translateX(4px);
+}
+/* =====================================
+   OUTPUT SECTION
+===================================== */
 .output-div {
-    margin-top: 15px;
+  margin-top: 20px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.output-div p {
+  color: #002060;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  padding: 8px 15px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
 }
 
 .output-image {
-    width: 200%;
-    max-width: 400px;
-    display: block;
-    border: 2px solid #0066cc;
-    border-radius: 8px;
-    margin-top: 10px;
+  width: 90%;
+  max-width: 700px;
+  border-radius: 10px;
+  margin-top: 10px;
+  box-shadow: 0 5px 20px rgba(0, 64, 160, 0.3);
+  border: 2px solid rgba(0, 64, 160, 0.2);
+  transition: all 0.3s ease;
+}
+
+.output-image:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 30px rgba(0, 64, 160, 0.4);
 }
 
 /* =====================================
-   CODE BOX
+   FIXED MODAL POPUP
 ===================================== */
-.code-box {
-    background: #f4f4f4;
-    padding: 15px;
-    margin-top: 15px;
-    font-family: 'Courier New', Courier, monospace;
-    white-space: pre-wrap;
-    border-left: 4px solid #0066cc;
-    border-radius: 5px;
+.task-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(250, 250, 255, 0.9);
+  backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
 }
 
-/* =====================================
-   WEEK THEORY CONTENT (e.g. Week 3)
-===================================== */
-h2 {
-    color: #2c3e50;
-    margin-top: 20px;
+.task-modal.show {
+  opacity: 1;
+  visibility: visible;
 }
 
-h3 {
-    color: #34495e;
-    margin-top: 15px;
+.task-modal-content {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(200, 210, 230, 0.4);
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 900px;
+  width: 90%;
+  color: var(--text-color);
+  box-shadow: 0 0 35px rgba(74, 144, 226, 0.25);
+  transform: translateY(0);
+  transition: transform 0.3s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  position: relative;
 }
 
-p,
-ul,
-ol {
-    line-height: 1.6;
-    font-size: 16px;
+.task-modal-close {
+  position: sticky;
+  top: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border: none;
+  border-radius: 30px;
+  color: #fff;
+  font-weight: bold;
+  padding: 10px 20px;
+  cursor: pointer;
+  float: right;
+  margin-bottom: 15px;
+  box-shadow: 0 0 15px rgba(74, 144, 226, 0.3);
+  transition: 0.3s;
+  z-index: 10;
 }
 
-ul,
-ol {
-    margin-left: 20px;
-}
-
-pre {
-    background: #f4f4f4;
-    padding: 10px;
-    border-radius: 6px;
-    overflow-x: auto;
-}
-
-code {
-    font-family: 'Courier New', monospace;
-    color: #e74c3c;
-}
-
-a {
-    color: #2980b9;
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-hr {
-    margin: 25px 0;
-    border: 1px solid #ccc;
+.task-modal-close:hover {
+  box-shadow: 0 0 25px rgba(166, 126, 252, 0.4);
 }
 
 /* =====================================
    RESPONSIVE DESIGN
 ===================================== */
-@media (max-width: 600px) {
-    .student-info,
-    .lab-tasks,
-    #taskPage {
-        margin: 20px;
-        padding: 15px;
-    }
-
-    .lab-tasks table th,
-    .lab-tasks table td {
-        padding: 8px;
-    }
+@media (max-width: 992px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .tasks-card {
+    max-height: unset;
+  }
 }
 
-/* HEADER - Enhanced Gradient Background */
-header {
-    background: linear-gradient(90deg, #0066cc, #004b99);
-    color: white;
-    padding: 25px 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    transition: background 0.5s ease-in-out;
-}
-
-header:hover {
-    background: linear-gradient(90deg, #0052a3, #003366);
-}
-
-.header-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-header .logo img {
-    width: 830px;
-    height: auto;
-    border-radius: 10px;
-    background: white;
+@media (max-width: 768px) {
+  .header-text h1 {
+    font-size: 1.6rem;
+  }
+  .student-photo img {
+    width: 130px;
+    height: 130px;
+  }
+  .tasks-card th,
+  .tasks-card td {
+    font-size: 0.9rem;
+  }
+  header .banner img {
+    max-width: 100%;
     padding: 5px;
+  }
 }
 
-.header-text h1 {
-    font-size: 2rem;
-    font-weight: bold;
-    letter-spacing: 1px;
+/* =====================================
+   FOOTER (Clean Theme)
+===================================== */
+.glass-footer {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--glass-border);
+  text-align: center;
+  color: var(--text-color);
+  font-size: 0.9rem;
+  padding: 24px 20px;
+  margin-top: 60px;
+  box-shadow: 0 -1px 3px 0 rgba(0, 0, 0, 0.1), 0 -1px 2px 0 rgba(0, 0, 0, 0.06);
+  border-radius: 16px 16px 0 0;
+  width: 95%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
 }
 
-.header-text p {
-    font-size: 14px;
-    opacity: 0.9;
+.glass-footer strong {
+  color: var(--accent);
+  font-weight: 600;
 }
 
-/* STUDENT INFO CARD - Glow on Hover */
-.student-info {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+.glass-footer p {
+  margin: 0;
+  font-weight: 400;
+  opacity: 0.8;
 }
 
-.student-info:hover {
-    transform: scale(1.02);
-    box-shadow: 0px 8px 20px rgba(0, 102, 204, 0.2);
+/* Clean top border */
+.glass-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 2px;
+  width: 60px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
 }
 
-.divider {
-    border: none;
-    height: 2px;
-    background: #0066cc;
-    margin: 8px 0 12px 0;
+/* Responsive */
+@media (max-width: 768px) {
+  .glass-footer {
+    font-size: 0.8rem;
+    padding: 15px 8px;
+    width: 95%;
+  }
+}
+/* =====================================
+   ✨ INTERACTIVE ENHANCEMENTS
+   ===================================== */
+
+/* --- Card hover motion --- */
+.glass-card {
+  transition: all 0.4s ease;
+}
+.glass-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 35px rgba(74, 144, 226, 0.25);
 }
 
-/* TABLE ENHANCEMENTS */
-.lab-tasks {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+/* --- Student Image Hover --- */
+.student-photo img {
+  transition: all 0.4s ease;
+}
+.student-photo img:hover {
+  transform: scale(1.08) rotate(2deg);
+  box-shadow: 0 12px 40px rgba(166, 126, 252, 0.35);
 }
 
-.lab-tasks:hover {
-    transform: scale(1.01);
-    box-shadow: 0px 8px 20px rgba(0, 102, 204, 0.15);
+/* --- Table Row Hover Glow --- */
+.tasks-card tbody tr {
+  transition: all 0.3s ease;
+}
+.tasks-card tbody tr:hover {
+  background: linear-gradient(90deg, rgba(74, 144, 226, 0.12), rgba(166, 126, 252, 0.12));
+  transform: scale(1.01);
+  cursor: pointer;
 }
 
-.lab-tasks table {
-    border-radius: 8px;
-    overflow: hidden;
+/* --- Button Hover Pop --- */
+.run-btn, .complete-record-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.run-btn::after, .complete-record-btn::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: rgba(255, 255, 255, 0.25);
+  transition: all 0.4s ease;
+}
+.run-btn:hover::after, .complete-record-btn:hover::after {
+  left: 100%;
+}
+.run-btn:hover, .complete-record-btn:hover {
+  transform: translateY(-3px) scale(1.03);
 }
 
-.lab-tasks thead {
-    background: #0066cc;
-    color: white;
+/* --- Modal Entrance Animation --- */
+.task-modal-content {
+  animation: modalPop 0.4s ease;
+}
+@keyframes modalPop {
+  from {
+    transform: translateY(-20px) scale(0.97);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
 }
 
-.lab-tasks tr {
-    transition: background 0.3s ease, transform 0.2s ease;
+/* =====================================
+   WEEK VIEW STYLES (NEW NAVIGATION)
+===================================== */
+.task-modal.week-view {
+  padding: 0;
+  background: var(--bg-gradient);
+  backdrop-filter: none;
 }
 
-.lab-tasks tr:hover {
-    background: #e0efff;
-    transform: scale(1.01);
+.week-record-content {
+  width: 100%;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  background: var(--bg-gradient);
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  overflow-y: auto;
 }
 
-/* Buttons */
-.back-btn {
-    background: linear-gradient(90deg, #0066cc, #004b99);
-    color: white;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    margin-bottom: 15px;
-    transition: 0.3s ease;
+.week-header {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--card-shadow);
+  padding: 20px 30px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.back-btn, .home-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  box-shadow: var(--card-shadow);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-btn {
+  background: linear-gradient(135deg, #059669, #0d9488);
 }
 
 .back-btn:hover {
-    background: linear-gradient(90deg, #0052a3, #003366);
-    transform: scale(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+  background: linear-gradient(135deg, #1d4ed8, #6d28d9);
 }
 
-/* RESPONSIVE FIXES */
-@media (max-width: 600px) {
-    .header-container {
-        flex-direction: column;
-    }
-    header .logo img {
-        width: 100px;
-    }
-    .header-text h1 {
-        font-size: 1.5rem;
-    }
+.home-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 15px -3px rgba(5, 150, 105, 0.3);
+  background: linear-gradient(135deg, #047857, #0f766e);
 }
 
-/* =============================
-   FADE TRANSITION EFFECTS
-============================= */
-.fade-section {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+.week-header h1 {
+  font-size: 2rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  margin: 0;
 }
 
-.fade-section.show {
+.week-body {
+  padding: 40px 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Responsive week view */
+@media (max-width: 768px) {
+  .week-header {
+    padding: 15px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .week-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .week-body {
+    padding: 20px 15px;
+  }
+}
+
+/* =====================================
+   INDEX VIEW STYLES
+===================================== */
+.task-modal.index-view {
+  padding: 0;
+  background: var(--bg-gradient);
+  backdrop-filter: none;
+}
+
+.index-view-content {
+  width: 100%;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  background: var(--bg-gradient);
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  overflow-y: auto;
+}
+
+.index-header {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--card-shadow);
+  padding: 20px 30px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.index-header h1 {
+  font-size: 2rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  margin: 0;
+}
+
+.index-body {
+  padding: 40px 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.index-intro {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.index-intro p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.index-week-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  padding: 25px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.index-week-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 25px -5px rgba(37, 99, 235, 0.2);
+  border-color: var(--accent);
+}
+
+.week-number {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+.index-week-card h3 {
+  color: var(--text-color);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0 0 15px 0;
+  line-height: 1.4;
+}
+
+.week-stats {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.stat-badge {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.stat-badge.theory {
+  background: #e0f2fe;
+  color: #0277bd;
+}
+
+.stat-badge.programs {
+  background: #f3e5f5;
+  color: #7b1fa2;
+}
+
+.week-description {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 15px 0;
+}
+
+.view-week-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 15px;
+}
+
+.view-week-btn:hover {
+  transform: translateX(2px);
+  box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+}
+
+/* Responsive index view */
+@media (max-width: 768px) {
+  .index-header {
+    padding: 15px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .index-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .index-body {
+    padding: 20px 15px;
+  }
+  
+  .index-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+  to {
+    transform: translateY(0) scale(1);
     opacity: 1;
-    transform: translateY(0);
+  }
 }
 
-/* =============================
-   FOOTER SECTION
-============================= */
-footer {
-    background: linear-gradient(90deg, #004b99, #0066cc);
-    color: white;
-    padding: 20px 10px;
-    text-align: center;
-    margin-top: 30px;
-    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+/* --- Footer Glow Line Animation --- */
+.glass-footer::before {
+  animation: gradientMove 5s linear infinite;
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+  0%{background-size: 200% 200%; }
 }
 
-.footer-content p {
-    margin: 5px 0;
-    font-size: 15px;
+/* --- Subtle Page Load Fade --- */
+body {
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.footer-credit {
-    font-size: 13px;
-    opacity: 0.8;
+/* --- Floating Shadow Animation for "Lab Tasks" Card --- */
+.tasks-card {
+  animation: float 4s ease-in-out infinite;
 }
-
-footer:hover {
-    background: linear-gradient(90deg, #003366, #0052a3);
-    transition: background 0.5s ease-in-out;
-}
-
-/* Responsive footer */
-@media (max-width: 600px) {
-    .footer-content p {
-        font-size: 13px;
-    }
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
 }
